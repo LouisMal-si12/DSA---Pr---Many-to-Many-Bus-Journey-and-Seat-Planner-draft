@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Dự án Maven tối giản cho VS Code (Extension Pack for Java tự nhận file này).
+  KHÔNG có thư viện ngoài: chỉ cần JDK 11 trở lên. Swing (GUI) có sẵn trong JDK.
+  Nếu không muốn dùng Maven, chạy các script trong thư mục scripts/ (chỉ cần javac + java).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>vn.edu.hcmiu.dsa</groupId>
+    <artifactId>bus-seat-planner</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>BusSeatPlanner (A18 Many-to-Many Bus Journey and Seat Planner)</name>
+
+    <properties>
+        <maven.compiler.release>11</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Lớp chạy mặc định cho: mvn compile exec:java -->
+        <exec.mainClass>com.busplanner.gui.App</exec.mainClass>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>11</release>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+            <!-- mvn compile exec:java                                         -> mở GUI
+                 mvn compile exec:java -Dexec.mainClass=com.busplanner.app.DemoMain      -> demo console
+                 mvn test-compile exec:java -Dexec.classpathScope=test -Dexec.mainClass=com.busplanner.AllTests -> chạy test -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+            </plugin>
+            <!-- mvn package -> target/bus-seat-planner-1.0.0.jar chạy được bằng: java -jar ... (mở GUI) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.busplanner.gui.App</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

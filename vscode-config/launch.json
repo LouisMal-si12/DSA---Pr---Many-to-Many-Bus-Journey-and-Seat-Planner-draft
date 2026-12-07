@@ -1,0 +1,52 @@
+{
+    // Cấu hình chạy trong VS Code (cần "Extension Pack for Java").
+    // Mở tab "Run and Debug" (Ctrl/Cmd+Shift+D), chọn cấu hình rồi bấm ▶ (F5).
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "1. GUI (Swing)",
+            "request": "launch",
+            "mainClass": "com.busplanner.gui.App",
+            "projectName": "bus-seat-planner",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "java",
+            "name": "2. Demo console (3 kịch bản)",
+            "request": "launch",
+            "mainClass": "com.busplanner.app.DemoMain",
+            "projectName": "bus-seat-planner",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "3. Chạy toàn bộ test",
+            "request": "launch",
+            "mainClass": "com.busplanner.AllTests",
+            "projectName": "bus-seat-planner",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "4. Benchmark (nhanh)",
+            "request": "launch",
+            "mainClass": "com.busplanner.app.BenchmarkMain",
+            "args": "--quick",
+            "projectName": "bus-seat-planner",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "5. Benchmark (đầy đủ, vài phút)",
+            "request": "launch",
+            "mainClass": "com.busplanner.app.BenchmarkMain",
+            "projectName": "bus-seat-planner",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

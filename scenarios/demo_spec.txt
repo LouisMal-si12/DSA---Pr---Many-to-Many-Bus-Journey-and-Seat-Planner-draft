@@ -1,0 +1,27 @@
+# ============================================================================
+# Kịch bản BẮT BUỘC của đề A18 (trang 36 catalog, "LIVE DEMONSTRATION")
+#   T1 (sức chứa 1) rời A 08:05, B 08:10, tới D 08:25, E 08:27.
+#   R1 đi A -> D, R2 đi B -> E, cả hai xuất phát không sớm hơn 08:00.
+#   R1 ngồi trên T1 qua đoạn B -> D nên R2 không thể cũng đi đoạn chồng lấn trên T1.
+#   T2 (sức chứa 1) B 08:12 -> C 08:22 -> E 08:32 là phương án thay thế hợp lệ cho R2.
+# Kết quả mong đợi: R1 đi T1 A->D; R2 đi T2 B->E (đến 08:32). Sau đó trễ một chuyến.
+# ============================================================================
+NAME demo-spec (đề A18)
+MIN_TRANSFER 120
+
+#    tên x  y    (toạ độ chỉ để vẽ GUI)
+STOP A   1  1
+STOP B   4  1
+STOP D   8  1
+STOP E  11  1
+STOP C   7  4
+
+#    chuyến tuyến sức_chứa  trạm@giờ ...
+TRIP T1   L1    1   A@08:05 B@08:10 D@08:25 E@08:27
+TRIP T2   L2    1   B@08:12 C@08:22 E@08:32
+
+REQ R1 A D 08:00
+REQ R2 B E 08:00
+
+# Sự kiện: lúc 08:11, chuyến T2 báo trễ 10 phút kể từ trạm B
+EVENT 08:11 DELAY T2 B 10

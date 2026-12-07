@@ -1,0 +1,22 @@
+# ============================================================================
+# Kịch bản TRANH CHẤP: cùng mạng với demo-spec nhưng R2 gửi yêu cầu TRƯỚC R1.
+# Trả lời câu hỏi của đề: "chọn hành trình sớm nhất cho từng người có luôn
+# tối đa số khách được phục vụ không?" -> KHÔNG.
+#   - FIFO: R2 lấy ghế T1 (B->E, đến 08:27, nhanh hơn T2) => R1 hết đường (NO_SEAT).
+#   - Hardest-first / Branch&Bound: R1 chỉ có 1 phương án nên được xếp trước,
+#     R2 chuyển sang T2 => phục vụ cả 2 người.
+# ============================================================================
+NAME demo-conflict (thứ tự đặt chỗ ngược)
+MIN_TRANSFER 120
+
+STOP A   1  1
+STOP B   4  1
+STOP D   8  1
+STOP E  11  1
+STOP C   7  4
+
+TRIP T1   L1    1   A@08:05 B@08:10 D@08:25 E@08:27
+TRIP T2   L2    1   B@08:12 C@08:22 E@08:32
+
+REQ R2 B E 08:00
+REQ R1 A D 08:00

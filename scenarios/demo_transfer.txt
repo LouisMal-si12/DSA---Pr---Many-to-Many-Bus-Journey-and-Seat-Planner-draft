@@ -1,0 +1,45 @@
+# ============================================================================
+# Kịch bản CHUYỂN TUYẾN + SỰ KIỆN ĐỘNG
+#   Mạng nhỏ hai tuyến cắt nhau tại H (hub), có một đường đi bộ H <-> W.
+#   R1: P -> Q phải chuyển tuyến tại H (từ X1 sang Y1), cần >= 2 phút chuyển tuyến.
+#   R2: P -> Z cũng chuyển ở H, đi chuyến Y1.
+#   R3: K -> Q chỉ đi Y.
+# Sự kiện:
+#   07:59 X1 báo trễ 5 phút từ P (trước giờ chạy 08:00)
+#                                -> R1, R2 lỡ chuyến nối Y1 ở H -> đặt lại (Y2 / Y3 tuỳ ghế).
+#   08:12 yêu cầu mới R4 P -> Z  -> được xếp vào X2 + Y3.
+#   08:20 đóng trạm Q            -> R1 đang chờ ở H (đã đi X1) mà đích Q đóng -> DISRUPTED;
+#                                   R3 chưa lên xe -> đặt lại từ K, đích đóng -> STOP_CLOSED.
+#   08:30 mở lại trạm Q          -> thử phục vụ lại người bị từ chối khi chưa đi (R3 -> Y3).
+# Y3 có 3 ghế để còn chỗ cho R3 sau khi mở lại trạm.
+# ============================================================================
+NAME demo-transfer (chuyển tuyến + sự cố)
+MIN_TRANSFER 120
+
+STOP P   1  4
+STOP H   5  4
+STOP W   5  6
+STOP R   9  4
+STOP K   5  1
+STOP Q   5  8
+STOP Z   9  8
+
+# Tuyến X: P -> H -> R (hai chuyến)
+TRIP X1  X  3   P@08:00 H@08:08-08:08:30 R@08:15
+TRIP X2  X  3   P@08:20 H@08:28-08:28:30 R@08:35
+# Tuyến Y: K -> H -> Q -> Z
+TRIP Y1  Y  2   K@08:05 H@08:11-08:11:30 Q@08:19 Z@08:24
+TRIP Y2  Y  2   K@08:20 H@08:26-08:26:30 Q@08:34 Z@08:39
+TRIP Y3  Y  3   K@08:35 H@08:41-08:41:30 Q@08:49 Z@08:54
+# Tuyến V: W -> Q (đi từ trạm W cạnh hub)
+TRIP V1  V  2   W@08:15 Q@08:22
+FOOT2 H W 150
+
+REQ R1 P Q 07:55
+REQ R2 P Z 07:58
+REQ R3 K Q 08:00
+
+EVENT 07:59 DELAY X1 P 5
+EVENT 08:12 REQ R4 P Z 08:12
+EVENT 08:20 CLOSE Q
+EVENT 08:30 REOPEN Q
