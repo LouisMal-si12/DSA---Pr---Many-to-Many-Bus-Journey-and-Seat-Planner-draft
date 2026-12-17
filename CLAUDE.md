@@ -135,7 +135,7 @@ Mỗi tài liệu role có mục "Tự viết lại từ đầu" và "Câu hỏi
 | Role | Phụ trách | Người |
 |---|---|---|
 | 1 | Bản đồ + dữ liệu + Checker | (chưa ghi) |
-| 2 | Tìm hành trình (CSA) | Nguyên |
+| 2 | Tìm hành trình (CSA) | Nguyên — **trưởng nhóm** |
 | 3 | Ghế + điều phối | (chưa ghi) |
 | 4 | Sự kiện + GUI | Khánh |
 
